@@ -1,16 +1,16 @@
 window.NLOS_DATA = {
   issue: {
-    date: "2026-11-26",
-    number: 24,
-    updatedAt: "2026-11-26T11:03:48Z",
+    date: "2026-11-28",
+    number: 25,
+    updatedAt: "2026-11-28T03:31:49Z",
     sourceCount: 3,
     fetched: 1540,
-    kept: 9,
-    headline: "今天两条 A 级都在处理「标注与标定从哪来」。显微这一条把点扩散函数从需要另拍的标定物变成从数据里推断的隐变量：训练全部来自物理仿真，网络不知道物镜参数也能用，逐位置的 PSF 顺带把宽场与光片视场边缘的离焦一起校正，变形镜上 1290 张实测图像给出的盲估与独立参考吻合，随机照明超分辨重建也跟着改善——这一步的价值在于它验证了对 PSF 误差最敏感的那类重建。SPAD 这一条相反：单光子数据人眼几乎看不出内容，标注无从下手，于是把光子散粒噪声、暗计数与空间串扰写进三维仿真器，只在合成数据上训练的分类器在低于 2 勒克斯的真实记录上零样本可用，仿真的旋转扫描迁到真实 20 度与 30 度旋转时误差小于 1 度。第三条是新鲜的结直肠标本：毫米级组织里的多重散射既压低偏振对比也让部分像素失去物理意义，作者先用蒙特卡洛把每个深度上偏振还剩多少可信度算成分数，再与九个结构偏振特征一起送进变分贝叶斯回归，特异度 0.91、敏感度 0.88。",
-    note: "首轮 87 次查询取回 1540 条记录、101 条候选、0 次失败；成像候选明显偏少，遂以 7 天窗补跑一轮（87 次查询、1502 条、147 候选），其中 4 次 OpenAlex 查询被限流（ICCP、CLEO、中科院光电所刘博团队、西湖大学，均为 HTTP 429），Crossref 的 19 本期刊与 arXiv 全部成功，旧数据按规则保留未清空。两轮合并 154 条，按 id、DOI（含 id 中 doi: 前缀）与标题三重比对，26 条与既有 193 篇重合，余 128 条逐条读摘要。收录 9 篇，覆盖 7 个方向：T02×2 / T05×2 / T03×1 / T04×1 / T06×1 / T08×1 / T09×1；A 级 2 篇（单张图盲估空间变化 PSF 0.92、被动 SPAD 三维仿真器 0.76）、B 级 4 篇、C 级 3 篇；跨方向 1 篇（SPAD 仿真器同时计入 T03 与 T10）。T01 非视域、T07 光场与无透镜两个方向本期没有一条像样的候选，唯一挂到 T01 的是上期已判弃的 2611.32396（4D 重建的物理关系约束，偏场景表示），不重复收录。最可惜的是 T05 的核心候选 doi:10.1364/oe.613330（快照压缩光谱成像的相关引导循环色散校正）与 doi:10.1364/oe.603943（双光子散斑照明超分辨显微），两条都是 Optica「已录用待排版」：Crossref 无摘要无卷期、落地页写着 accepted for publication、按标题在 arXiv 也搜不到预印本，四条件全中，按不据标题臆写原则弃用；同样的 doi:10.1364/josaa.616597（高光谱单像素标定）已连续第三期以占位状态出现。其余判弃：doi:10.1002/lpor.72265 相变超表面多通道全息与 doi:10.1364/ao.619810 全息视频运动补偿误差模型属显示与编码，不做成像反演；doi:10.1117/1.apn.6.1.016015 的 D2NN 结构光识别与 doi:10.1038/s41377-026-02421-3 的钙钛矿可见光通信天线属光计算与通信；2611.32144（多对比 MRI 超分辨）、2611.33920（超声 B 模式高斯泼溅）、doi:10.1002/mrm.70662（QSM 反演）、2611.34008（PET 剂量数据集）、2611.26751（三维超声定位显微，上期已弃）均非光学计算成像；2611.33380、2611.32628、2611.31918、2611.33905、2611.33796 是 3DGS 的轨迹规划、压缩、光栅化与航空正射，属图形学系统工程而非成像反演；2611.31667 传感器故障综述（0.98 来自词面命中）、2611.34700 与 2611.33760 等一批多模态大模型基准、doi:10.22266/ijies* 的水稻病害与 DAS 事件分类、doi:10.5829 与 doi:10.32604 的交通流与无人机跟踪、doi:10.24057 的 LULC 制图，一律判弃。出处按 Crossref 核验：10.1364/boe.613989 为 Biomedical Optics Express 17(12):6390；10.1364/ao.612967 为 Applied Optics 65(34):12176；10.3390/jimaging12110591 为 Journal of Imaging 12(11):591，OpenAlex 曾把 Journal of Imaging 标成 ICCP，属检索词污染。版本号 v21→v22。",
-    dailyIds: ["deepblur", "spad-sim3d", "mueller-crc", "stokes-lowlight", "diff-wfs", "csi-review", "hymts", "pr-stability", "lstmp"],
-    headlineIds: ["deepblur", "spad-sim3d", "mueller-crc"],
-    crossIds: ["spad-sim3d"]
+    kept: 7,
+    headline: "今天没有 A 级，四条 B 级各解决一个「你默认它成立」的前提。退偏综述拆的是度量：Stokes 偏振度、Mueller 退偏功率与 PS-OCT 的 DoPU 术语相近、数学形式相近，物理上却不等价，混着比就是在比不同的前向模型。非朗伯表面的综述拆的是光度一致性：镜面与透明物体让这一假设失效，误差是系统性偏置而非噪声，三条范式（分量分解、折射反射追迹、物理逆渲染）各自默认了什么被逐条列清。级联液晶 SLM 那条拆的是「设定即得到」：像素响应不一致加温度漂移加级间对准误差，实际出射与设定相差很远，作者用流形约束的梯度下降做原位闭环校正，还人为注入矢量像差再校正。最实用的一条在显微：双轴锥 Bessel 光束把焦深拉到高斯的 2.37 倍，小鼠乳腺里单幅图像顶 15 层 z 投影、采集时间压到十五分之一，代价是信噪比，作者把账一起报了。",
+    note: "首轮 87 次查询取回 1340 条记录、70 条候选，8 次失败全部来自 arXiv（T02 的波前整形、散射介质重建、传输矩阵、散斑四条，T05 的高光谱重建、快照光谱、CASSI、压缩光谱四条，均为 WinError 10060 连接超时），Crossref 的 19 本期刊与 OpenAlex 全部成功，旧数据按规则保留未清空。随后定向补抓 T02/T05（7 天窗、查询间隔 6 秒）：10 次查询、0 失败、新增 13 条，候选增至 83。因周末 arXiv 窗口稀薄、成像候选仍偏少，再以 7 天窗全量补跑一轮：87 次查询、1540 条、133 候选、0 失败。两轮合并 133 条，按 id、DOI（含 id 中 doi: 前缀）与标题三重比对，23 条与既有 202 篇重合，余 110 条逐条读摘要。收录 7 篇、覆盖 5 个方向：T02×2 / T03×2 / T04×1 / T07×1 / T09×1；A 级 0 篇（当日最高 0.72，无一条达到 0.75）、B 级 4 篇、C 级 3 篇；跨方向 1 篇（LiDAR 强度重建同时计入 T03 与 T10）。T01 非视域、T05 高光谱、T06 相位恢复、T08 计算摄影四个方向本期无可收录候选。当日 Optica 系八条候选全部为「已录用待排版」占位，四条件全中——Crossref 无摘要、无卷期页，OpenAlex 或 404 或返回空 abstract_inverted_index，按标题在 arXiv 也搜不到预印本（doi:10.1364/oe.613330 快照压缩光谱的色散校正、oe.603943 双光子散斑超分辨、josaa.616597 高光谱单像素标定已连续第四期以占位状态出现，boe.610921 OCT 计算像差校正、boe.621049 图案照明傅里叶叠层测序、boe.619079 光纤双模光谱、boe.619734 1.7 微米偏振敏感 OCT、oe.613783 微塑料荧光编码亦同），按不据标题臆写原则一律弃用，这也是 T05/T06 两方向空缺的直接原因。其余判弃：doi:10.1364/ao.619810 全息视频运动补偿误差模型（显示与编码，与上期判弃理由一致）、doi:10.1117/1.apn.6.1.016015 超表面衍射神经网络结构光识别、doi:10.1002/lpor.72286 神经元散射调控的衍射网络、doi:10.1038/s41377-026-02421-3 钙钛矿可见光通信天线，均属光计算与通信；2611.33905 航空 TDOM、2611.33796 3DGS 训练加速、2611.33920 超声 B 模式高斯泼溅、2611.33599 全息探针与 Krylov 复杂度、2611.34008 PET 剂量数据集，均非光学计算成像；2611.33632 是 SAR 散斑的神经元干预解释（非光学）、2611.28736 是通用图像增强的卷积重参数化模块（无成像形成环节），两者均不收录；J. Imaging 一批（脑肿瘤 MRI、皮肤癌多模态、乳腺病灶、情绪识别、神经影像综述、MLLM 图像质量评测）与 ijies/CMC/EEI/rs 系列（水稻病害、DAS 事件分类、无人机跟踪、漫滩变化检测、LULC 制图）、SIGGRAPH Asia 的装配规划、切片编译、人体与动物动作生成、音视频联合编辑，一律判弃。出处按 Crossref 核验：10.1364/aop.601237 为 Advances in Optics and Photonics 18(4):732；10.1007/s11263-026-03122-5 为 International Journal of Computer Vision 134(12):535；10.1364/boe.612810 为 Biomedical Optics Express 17(12):6414；10.1002/lpor.72261 暂无卷期为 early view e72261，故按 early view 标注而不臆补卷期。版本号 v22→v23。",
+    dailyIds: ["aop-depol", "ijcv-nonlambert", "lpr-slm-feedback", "boe-bessel-shg", "vortex-tc-speckle", "spdc-hd", "lidar-intensity-bench"],
+    headlineIds: ["aop-depol", "boe-bessel-shg", "lpr-slm-feedback"],
+    crossIds: ["lidar-intensity-bench"]
   },
   features: { dynamicTopics: true, shadowClassify: true, coldStart: true },
   topics: [
@@ -2054,10 +2054,82 @@ window.NLOS_DATA = {
       tags: ["深度展开", "分数先验", "压缩感知重建"], primaryClass: "eess.IV",
       summary: "分数生成模型已被引入消息传递算法用于压缩图像恢复，为消息传递中的去噪模块提供先验；但这类模型假设输入是干净信号被独立同分布高斯噪声扰动，而消息传递的迭代过程中这一假设经常不成立，导致收敛慢、重建质量受限。作者提出学习式分数涡轮消息传递（LSTMP）：用深度展开把迭代过程展开成神经网络，使去噪器能适应迭代更新中固有的复杂噪声分布；同时把去噪器视为迭代求解器，将压缩测量的似然信息并入去噪器的网络，类似于涡轮消息传递中线性模块与非线性模块之间的消息交换。在 FFHQ 数据集上的实验显示，LSTMP 在不超过三次迭代内收敛并给出高保真重建，显著优于现有基线。",
       why: "分数先验与迭代重建拼接时的错配是这一路方法的通病：去噪器按高斯噪声训练，而消息传递传到第 k 步的残差既不是高斯的也不是白的，去噪器于是在错误的噪声假设上做最优，误差随迭代累积。把展开网络与似然反馈接进来，等于让去噪器每一步都看到自己实际面对的噪声与测量约束，收敛压到三次迭代是这种对齐的直接收益——成像里算子昂贵、迭代预算紧，这个收益是可兑现的。要打问号：实验只在 FFHQ 这一种自然图像分布上、且以随机压缩感知矩阵为算子，与真实成像算子（编码孔径、多次散射、非线性响应）的距离没有触及；「三次迭代收敛」缺少随迭代数变化的质量曲线，也没给与扩散后验采样类方法的训练成本对比；增益在小尺寸图像上取得，高分辨率下的显存与速度未知。"
+    },
+    {
+      id: "aop-depol", no: 203, tier: "B", section: "benchmark", primaryTopic: "T02", topicTags: ["T02"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "Depolarization in biomedical optics: a scattered field of measurements, mechanisms, and utility in cancer assessment",
+      titleZh: "DoP、退偏功率、DoPU 不是同一个量：退偏机理与度量的一体化梳理",
+      authors: ["Daniel C. Louie", "Michael D. Singh", "Alex Vitkin"],
+      venue: "Advances in Optics and Photonics 18(4):732", published: "2026-11-25", url: "https://doi.org/10.1364/aop.601237", doi: "10.1364/aop.601237",
+      tags: ["退偏机理", "偏振度量", "Mueller 矩阵"], primaryClass: "journal",
+      summary: "光学退偏在生物医学光学里是独特的对比来源，因为它本质上是统计乃至随机的，缺乏共识性的生物物理机理。更麻烦的是各偏振测量模态用来描述退偏的量彼此不可比：Stokes 偏振测量里的偏振度、Mueller 矩阵形式里的退偏功率、偏振敏感 OCT 里的偏振度均匀性，三者在术语与数学形式上都相近，物理上却并不等价。这篇综述先梳理能在生物组织中提供成像对比的退偏机理，再总结用于利用这些机理的实验与分析方法，随后综述在仿体与组织上已经探索过的生物医学应用，并把把偏振技术推向癌症评估等临床应用作为行动建议。",
+      why: "做偏振成像的人常常把 DoP、退偏功率与 DoPU 当成同一个量来横向比较，这篇明确指出它们不可互换——这直接决定跨模态结果能否对齐，也决定重建或分类模型该拿哪个量当输入。综述把机理、测量与应用三段接起来，真正的价值是给出选择度量的依据：厚组织里退偏主要来自多次散射的统计混合，而不是某个单一表面属性，因此选了哪个度量，就等于默认了某一类前向模型。要打问号：这是综述，没有新实验；癌症评估的效用停留在已发表小样本研究的汇总层面，没有跨中心验证或诊断性能的元分析；对计算侧（Mueller 矩阵去噪、偏振蒙特卡洛反演）的方法学讨论相对薄。"
+    },
+    {
+      id: "ijcv-nonlambert", no: 204, tier: "B", section: "benchmark", primaryTopic: "T04", topicTags: ["T04"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "3D Reconstruction and Novel View Synthesis on Non-Lambertian Surfaces: A Survey",
+      titleZh: "镜面与透明表面把光度一致性打穿：三条范式各自假设了什么",
+      authors: ["Qingyuan Zhou", "Xinyi Liu", "Weidong Yang", "Jiayi Song", "Youquan Liu", "Lihao Sun", "Ben Fei", "Ying He", "Wanli Ouyang"],
+      venue: "International Journal of Computer Vision 134(12):535", published: "2026-11-27", url: "https://doi.org/10.1007/s11263-026-03122-5", doi: "10.1007/s11263-026-03122-5",
+      tags: ["逆渲染", "非朗伯表面", "综述"], primaryClass: "journal",
+      summary: "镜面、光泽与透明表面的视角依赖外观与复杂光传输，破坏了经典多视几何以及多数学习式流程所依赖的光度一致性假设。综述给出统一分类：先按场景表示组织方法，再归入三种范式——视角依赖外观建模与漫反射、镜面分量分解；追踪非线性光路的反射与折射感知光线追踪；以及联合估计几何、材质与光照的物理逆渲染。动态非朗伯场景被单列为独立问题讨论。文中还汇总基准数据集、评测协议与下游任务，讨论几何与材质的歧义、物理保真与计算效率之间的权衡，并维护一个持续更新的在线仓库。",
+      why: "光度一致性几乎是所有多视重建的隐含前提，而镜面与透明物体恰恰让它失效——这类场景里的误差不是随机噪声而是系统性偏置，靠加正则压不下去。综述把三条范式分开讲，等于把「你打算在哪个假设上做功」摆明了：分解法假设漫反射与镜面可分离，追迹法假设几何已知，逆渲染假设光照可控。对做神经场与逆问题的人，第三类最相关，它把几何、材质、光照放进同一个可微前向模型，和成像反演的思路是同一件事。要打问号：覆盖以图形学与视觉社区为主，对主动照明、偏振、飞行时间这类成像侧测量手段着墨少；透明物体的评测仍缺公认协议，各文数字不可直接横比；仓库的收录标准与截止时间没有交代。"
+    },
+    {
+      id: "lpr-slm-feedback", no: 205, tier: "B", section: "system", primaryTopic: "T07", topicTags: ["T07"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "General In Situ Feedback Control of Cascaded Liquid Crystal Spatial Light Modulators for Structured Field Generation",
+      titleZh: "级联液晶 SLM 不必拆机重标：把像素差异与对准误差放进原位闭环里改",
+      authors: ["An Aloysius Wang", "Yuxi Cai", "Zhenglin Li", "Ruofu Liu", "Yifei Ma", "Patrick S Salter", "Chao He"],
+      venue: "Laser & Photonics Reviews (early view) e72261", published: "2026-11-26", url: "https://doi.org/10.1002/lpor.72261", doi: "10.1002/lpor.72261",
+      tags: ["空间光调制器", "原位标定", "结构光场"], primaryClass: "journal",
+      summary: "级联液晶空间光调制器可以生成结构光场与结构物质场，前者指空间变化的偏振态，后者指空间变化的光延迟器；但温度相关的液晶响应、逐像素之间的差异与对准误差，使高质量场的生成在工程上相当困难。作者提出一个通用方案：以目标定制的、物理启发的、流形约束的梯度下降实现原位反馈控制，并通过空间变化光场与物质场两类生成实验验证校正效果，其中包括人为向装置引入复杂矢量像差的情形。作者据此认为该方法适合在真实环境中部署。",
+      why: "级联 SLM 的标定问题很少有人正面处理：出厂像素响应不一致、温度漂移、级间对准误差，三者叠加后你设定的相位与偏振分布和实际出射相差很远，而多数论文默认设定即所得。把校正写成流形约束下的梯度下降、放进原位闭环，好处是不必拆机重标、也不必依赖精确的器件模型——这才是能在实验室日常用的形态。人为注入矢量像差再校正的实验，比只报理想情形有说服力得多。要打问号：摘要没有给校正后的残余误差量化、收敛所需迭代次数与单次校正耗时，而闭环速度决定它能否跟上温度漂移；实验限于两类场的生成，没有在真实成像链路（结构光照明超分辨、矢量光瞳调制）里做端到端验证；物理启发的约束具体形式与向其他器件的可迁移性未展开。"
+    },
+    {
+      id: "boe-bessel-shg", no: 206, tier: "B", section: "system", primaryTopic: "T09", topicTags: ["T09"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "Extended-focus second-harmonic generation microscopy of biological tissues using a two-axicon Bessel-beam shaper",
+      titleZh: "把高斯焦点拉成 Bessel 长焦区：一次采集顶 15 层 z 堆栈",
+      authors: ["Bhawna Bhawna", "Fariborz Ehteshami", "Jysiane Cardot", "Eva Gierski", "Jaskaran Singh", "Cameron Brown", "Shunmoogum A. Patten", "Isabelle Plante", "François Légaré", "Arash Aghigh"],
+      venue: "Biomedical Optics Express 17(12):6414", published: "2026-11-25", url: "https://doi.org/10.1364/boe.612810", doi: "10.1364/boe.612810",
+      tags: ["Bessel 光束", "二次谐波显微", "扩展焦深"], primaryClass: "journal",
+      summary: "常规高斯光束的二次谐波发生（SHG）显微要逐层轴向扫描，才能覆盖组织的深度范围。作者把双轴锥 Bessel 光束整形器接入台扫式 SHG 显微镜，并比较 2 度与 5 度轴锥对的成像表现。石英样品的 SHG 表征给出焦深分别是高斯焦深的 2.37 倍与 1.56 倍，且可通过轴锥间距连续调节。在肌腱与斑马鱼样品上量化了结构可见度与对比度；第 10 周小鼠乳腺样品中，单幅 Bessel 图像所含的胶原结构，相当于 15 幅高斯平面 z 投影（约 28 微米跨度），相对该协议单次 Bessel 采集估计带来 15 倍采集时间加速。等输入功率的石英测量与时间序列图像分析，量化了扩展焦深所付出的信噪比代价。",
+      why: "这里没有新算法，价值在采集端的等效替换：把高斯焦点拉成 Bessel 长焦区，一次扫描就覆盖原本要 15 层 z 堆栈的深度，采集时间压到十五分之一。对活体或大块组织，光漂白与运动伪影都随时间线性累积，这个收益比任何后处理加速都直接。作者同时报了信噪比代价，比只报加速诚实——Bessel 光束把能量摊到更长的焦区，单位深度上的激发效率必然下降，15 倍加速能兑现多少取决于样品亮度。要打问号：2.37 倍与 1.56 倍焦深由石英片的 SHG 表征得到，真实组织里的散射展宽会让有效焦深更小；比较对象是「15 层高斯 z 投影」这一特定协议，与光片、自适应光学方案的横向对比缺失；只做了强度型 SHG，偏振分辨 SHG 与需要定量相位的情形未涉及。"
+    },
+    {
+      id: "vortex-tc-speckle", no: 207, tier: "C", section: "physics", primaryTopic: "T02", topicTags: ["T02"], confidence: 0.64, score: 0.64, evidence: "real",
+      title: "Investigating the efficacy of vortex beam speckle patterns for the recognition of atmospheric turbulence and fractional topological charge with a deep learning model",
+      titleZh: "散斑法是能读分数拓扑荷，但湍流一强就退回常数预测",
+      authors: ["Ratikanta Swain", "Allarakha Shikder", "Naseem Babu", "Niladri Sarkar", "Aryan Raj", "Raghavan K. Easwaran"],
+      venue: "arXiv preprint (physics.optics)", published: "2026-11-25", url: "https://arxiv.org/abs/2611.34573",
+      tags: ["散斑", "OAM 拓扑荷", "湍流退化"], primaryClass: "cs.LG",
+      summary: "分数拓扑荷扩大了 OAM 链路的可用模式集，但在大气湍流之后要可靠读出仍然困难。作者让标量涡旋光束穿过 150 片 von Karman 相位屏、传输 1500 米，再用一块固定随机扩散片散射，记录 256×256、16 位的散斑图；拓扑荷覆盖 0 到 10（步长 0.01），湍流强度 D/r0 覆盖 0 到 50，本文报告使用其中 2 万张图像，另有百万量级数据集在准备中。卷积网络回归拓扑荷，并通过辅助头判断湍流类别。在训练中未出现的电荷上，无湍流时平均绝对误差为 0.031，D/r0=10 时升到 0.78，D/r0=50 时升到 1.85，而常数预测的误差是 2.5。",
+      why: "单帧散斑直接读出拓扑荷，等于把散射从障碍变成编码器，这是 T02 里最实用的一条思路。真正有价值的是作者给出了失效边界：无湍流时误差 0.031，湍流到 D/r0=10 就退化到 0.78，再往上 1.85 已接近常数预测的 2.5，等于模型基本失效。这种「在哪里坏掉」的报告比只报平均精度有用得多，也直接提示散斑法在强湍流下不能单独使用。要打问号：数据全部来自数值仿真，相位屏模型与真实大气的分层统计差异没有验证；固定扩散片意味着散斑图案与该器件绑定，换器件要重训；标签步长 0.01 与 0.031 的误差同量级，无湍流下的优异性需要更细的标签分辨率才能确认；只做标量涡旋，矢量涡旋与部分相干情形未涉及。"
+    },
+    {
+      id: "spdc-hd", no: 208, tier: "C", section: "physics", primaryTopic: "T03", topicTags: ["T03"], confidence: 0.52, score: 0.52, evidence: "real",
+      title: "A bright source of high-dimensional spatially entangled photon pairs based on beam-like Type-II SPDC",
+      titleZh: "Type-II 的 beam-like 相位匹配：亮度提五成，同时保住 62 维空间纠缠",
+      authors: ["Ming Zhang", "Zhiming Qing", "Zhi-Cheng Ren", "Jianping Ding", "Xi-Lin Wang", "Hui-Tian Wang"],
+      venue: "arXiv preprint (quant-ph)", published: "2026-11-25", url: "https://arxiv.org/abs/2611.33852",
+      tags: ["SPDC", "高维纠缠", "量子成像"], primaryClass: "quant-ph",
+      summary: "高维空间纠缠光子对源是量子技术的基础资源，但用自发参量下转换（SPDC）同时做到高亮度与高维空间纠缠一直困难。作者在偏硼酸钡晶体中用 beam-like Type-II SPDC 实现：与常规共线 Type-I 源相比，探测到的单光子计数率提升约 1.56 倍，符合计数率提升约 1.45 倍。位置关联与动量反关联的测量，在 121 维基下认证了至少 62 维的空间纠缠，并进一步利用这些关联在位置域与动量域演示了量子成像。",
+      why: "量子成像的门槛一直在光源：要在单光子水平成像，先得有足够亮、空间维度又足够高的纠缠对，否则每帧计数太少、信噪比撑不起重建。Type-II 的 beam-like 相位匹配让两组光子形成可分辨的环状分布，既保住亮度又给出高维空间关联，62/121 维的认证说明空间模态数足以承载图像的自由度。要打问号：这是光源与原理演示，成像部分只做了位置域与动量域的关联成像，没有给分辨率、信噪比、成像速度这类可比的指标，也没有与经典照明在同等光子预算下的对照；提升是相对自家 Type-I 源的 1.5 倍量级，绝对亮度是否实用仍取决于泵浦功率与收集效率；维度越高计数率越低，实际可用维度受统计量限制。"
+    },
+    {
+      id: "lidar-intensity-bench", no: 209, tier: "C", section: "benchmark", primaryTopic: "T03", topicTags: ["T03", "T10"], confidence: 0.52, score: 0.52, evidence: "real",
+      title: "LiDAR Intensity Reconstruction with Limited Real Data: An Architecture Benchmark under Fixed-Epoch Training",
+      titleZh: "真实数据只给 1%–10% 时扩散模型反超确定性网络：LiDAR 强度重建的架构基准",
+      authors: ["Christopher M. Coovrey", "Aniruddha Bora"],
+      venue: "arXiv preprint (cs.CV)", published: "2026-11-25", url: "https://arxiv.org/abs/2611.34724",
+      tags: ["LiDAR 强度", "仿真到真实", "基准"], primaryClass: "cs.CV",
+      summary: "物理仿真可以补充稀缺的真实 LiDAR 强度测量，但效果取决于网络结构与可用真实数据量。作者以 SemanticKITTI 与合成的 VoxelScape 距离图像为数据，从深度、语义标签、入射角与材质反射率重建强度，在固定 20 轮训练的协议下比较九种架构，报告 MAE、MSE、PSNR、SSIM、推理时间与谱能量一致性；并对四种架构测试真实帧占比 0%、1%、5%、10%、20%、50%、100% 的混合训练。全真实数据时 UNet-V2 指标最好（MAE 0.234、MSE 0.140、PSNR 8.64 dB、SSIM 0.647），其次是扩散模型 DDPM；而在真实数据仅占 1%–10% 的若干混合比例下，DDPM 的误差更低、图像质量指标更高。谱分析还显示不同架构在各频段存在系统性差异。作者明确声明该协议只固定训练轮数，不构成算力对齐比较。",
+      why: "强度图像是被低估的模态，它携带材质与入射几何信息，但标注成本高、仿真与真实的分布差距大。这条工作的价值不在提出新网络，而在把「多少真实数据配哪种架构」这个工程问题摊开测了一遍，并且明确声明固定轮数不等于算力对齐——这种自我限定在基准类论文里少见，也让结论更可信。低数据比例下扩散模型反超确定性网络，与「生成先验在小样本时更有用」的直觉一致，对仿真数据为主的成像任务有直接参考价值。要打问号：只有两个数据集与一个仿真器，结论向其他 LiDAR（不同波长、不同扫描模式）迁移未知；PSNR 8.64 dB 这类绝对值偏低，说明强度重建本身仍不成熟；语义标签作为输入在真实部署时需先做分割，端到端可用性未验证。"
     }
   ],
   archive: [
-    { date: "2026-11-26", number: 24, count: 9, highlights: "7 个方向 · 跨方向 1 篇 · 单张图盲估空间变化 PSF / 被动 SPAD 光子仿真器零样本迁移 / 散射组织的偏振置信度打分", current: true,
+    { date: "2026-11-28", number: 25, count: 7, highlights: "5 个方向 · 跨方向 1 篇 · 退偏度量不可互换 / 非朗伯表面的三条逆渲染范式 / Bessel 光束一次采集顶 15 层 z 堆栈", current: true,
+      dailyIds: ["aop-depol", "ijcv-nonlambert", "lpr-slm-feedback", "boe-bessel-shg", "vortex-tc-speckle", "spdc-hd", "lidar-intensity-bench"], headlineIds: ["aop-depol", "boe-bessel-shg", "lpr-slm-feedback"] },
+    { date: "2026-11-26", number: 24, count: 9, highlights: "7 个方向 · 跨方向 1 篇 · 单张图盲估空间变化 PSF / 被动 SPAD 光子仿真器零样本迁移 / 散射组织的偏振置信度打分", current: false,
       dailyIds: ["deepblur", "spad-sim3d", "mueller-crc", "stokes-lowlight", "diff-wfs", "csi-review", "hymts", "pr-stability", "lstmp"], headlineIds: ["deepblur", "spad-sim3d", "mueller-crc"] },
     { date: "2026-11-25", number: 23, count: 9, highlights: "7 个方向 · 跨方向 3 篇 · 叠层衍射基础模型 200 帧/秒 / 按材质光谱渲出的高光谱训练集 / 流匹配把起点换成观测条件分布", current: false,
       dailyIds: ["ptychofm", "spectrify", "beacon-flow", "qat-brightfield", "dsm-mmf", "uw-plc-gmm", "itof-uncertainty", "sharpnp", "pps-diffusion"], headlineIds: ["ptychofm", "spectrify", "beacon-flow"] },
