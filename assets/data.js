@@ -1,16 +1,16 @@
 window.NLOS_DATA = {
   issue: {
-    date: "2026-12-07",
-    number: 30,
-    updatedAt: "2026-12-06T16:46:33Z",
+    date: "2026-12-08",
+    number: 31,
+    updatedAt: "2026-12-08T15:33:53Z",
     sourceCount: 3,
-    fetched: 1458,
-    kept: 16,
-    headline: "今天三条 A 级各占一个方向，而且都在拆自己领域的默认假设。NLOS 那条把反射率重新放回未知量：现有的瞬态重建都把材料塌缩成一个各向同性强度体，作者用一个可微的瞬态渲染管线，让「拐角后面的墙是漫反射还是镜面」第一次变成可以从数据里读出来的参数。快照光谱那条反过来动光学：把每像素的窄带滤光片换成宽带等离激元滤光片，光子预算一下多出一个量级，代价是传感矩阵从「随机」变成「离焦模糊 + 逐像素积分」这种结构化物理矩阵——于是作者不换网络，而是把 AMP 的子空间、降噪与先验逐条改到匹配，结果零训练就离监督 U-Net 只差 3.1 dB。第三条是高光谱数据集 HOD：141 波段、33 MP 配对 RGB、带标定位姿，第一次能干净地量「哪个模态补哪个模态」，两个方向相反、各 4–6 dB 的增益就是它的第一份产出。其余值得翻的：轴锥把重建式光谱仪的标定彻底省掉（650 nm 带宽、成本降 36 倍）、OCT 像差校正把目标函数/梯度/优化器三件套逐一称重后快 7–27 倍、深度叠层用实部虚部表示解决跨线站标度失配、双光子散斑把层切从硬件搬进统计。",
-    note: "首轮以 87 次查询、--days 3 窗口取回 1458 条记录、48 条候选，12 次失败——全部来自 OpenAlex：COSI 读取超时，ICCP、SPIE Photonics West、SIGGRAPH/Asia、CLEO、ICASSP 五个会议查询与光电所刘博、微电子所朱精果、上海光机所、西湖大学、西电杭州、亚利桑那 Brady 六家机构追踪一律 HTTP 429，arXiv 与 Crossref 19 本期刊全通，旧数据未触发保留逻辑。因会议与机构追踪整批缺席、候选仅 48 条，追加 --days 7 全量补跑：135 条候选 / 12 次失败（同一批 OpenAlex 查询仍 429）。两轮合并 135 条，按 id、DOI（含 id 中 doi: 前缀）与归一化标题三重比对，剔除与既有 233 篇重合的 6 条，余 129 条逐条读摘要。该窗口内噪声比例很高：3DGS 加速与场景编辑一族（SSF-GS 0.88、TrustGS、CalibGS、GeoSharp、Wayfarer、D-FCGS++、Splagent、ARISE-GS、LoopT^3、Fast 3DGS Ray Tracing、PerturbGS、CoReSplat、U-MVP、VLA-ED、PersistGS、InvisiSplat、Reason2Relight、CATCH）、J. Imaging 一批（糖尿病视网膜 OCTA 分形、隐写、海豚数据增强、小鼠骨影像、乳腺 CycleGAN 归一化、钢板缺陷检测、U-Net/Transformer 可解释性对比、LDCT 去噪）、以及 T10 的基准与智能体论文（EgoPVA、SliceHeads、拆解数据集、概念擦除、MLLM-Edit、MEANDER、code-based generation、CruxSearch、Contact-WAM、XSP 剪枝、splytters、MindPrism、SageVLA、marimo-lens、SPM 26），均判弃。期刊侧大量为传感与器件而非成像重建：Φ-OTDR 入侵分类、THz 超表面氨基酸检测、Kerr 非线性论文撤稿声明、低光海事图像增强、光栅线宽衍射反演、NIR-I/II 系统体模对比、Mueller 矩阵共聚焦、光纤荧光/反射双模光谱、THz 角膜水合映射、左手材料双站散射、曲面金属缺陷检测、空时编码超表面散射合成、长余辉银簇 PUF、Moreau 包络结构稀疏正则、EIT 各向异性稳定性、盲逆问题的 Morse–Bott 理论。当日 Optica 系候选有相当一部分从「已录用待排版」转为带完整摘要的正式版本，本期收录其中三篇：oe.603943（双光子散斑超层切/超分辨，此前第 24–25 期被判占位弃用）、boe.621049（测序用 piFPM，第 28–29 期占位）、boe.610921（OCT 度量式像差校正，第 28–29 期占位）。oe.612255 的 Crossref 记录仍无摘要与卷期，但按标题命中 arXiv 预印本 2608.02869，摘要据预印本撰写并在卡片内注明。两篇缺摘要且三路皆空的候选按不据标题臆写原则弃用：boe.619628（TIE + 偏振 DPC 混合相位成像）、josaa.611249（水下湍流偏振-RGB 三维重建）；oe.620724（谐振腔像差补偿）、oe.622130（LiDAR-相机标定）同因无摘要且非成像重建而弃。另判弃 2611.40319 SAR 基础模型预训练（信息稀薄场景表征学习）、2611.40119 OCT 分层分割、2612.02191 EIT 免重建定位、2612.00087 强 lens 质量-光源联合重建（天体物理）、2611.40706 无线辐射场 PINN-GS、2612.02831 田间植物三维表型、2611.39279 EAGLE 地球观测缺失模态生成、2612.04809 高光谱压缩、2611.40521 HyperGPT。最终收录 16 篇、覆盖 9 个方向：T01×1 / T02×3 / T03×1 / T04×2 / T05×2 / T06×2 / T07×2 / T08×1 / T10×2；A 级 3 篇（0.76×3）、B 级 9 篇（0.72×8 / 0.68 / 0.64）、C 级 4 篇（0.52×4）；跨方向 6 篇（双光子散斑计入 T02+T09、X 射线叠层-荧光计入 T04+T06、轴锥光谱仪计入 T05+T02、piFPM 计入 T06+T09、CodedHDR 计入 T08+T04、HOD 计入 T10+T05）。T09 仅以交叉标签出现、无独立条目，按减条不掺水处理。版本号 v27→v28。",
-    dailyIds: ["2612.03146", "doi:10.1364/oe.603943", "2612.06020", "2611.39939", "2612.04983", "doi:10.1364/boe.610921", "doi:10.1137/25m1821120", "2612.03072", "doi:10.1002/lpor.72263", "doi:10.1364/oe.612255", "doi:10.1364/boe.621049", "doi:10.1364/oe.608849", "2612.00826", "2612.00855", "2612.04602", "2612.05790"],
-    headlineIds: ["2612.03146", "2612.03072", "2612.04602"],
-    crossIds: ["doi:10.1364/oe.603943", "doi:10.1137/25m1821120", "doi:10.1002/lpor.72263", "doi:10.1364/boe.621049", "2612.00855", "2612.04602"]
+    fetched: 1564,
+    kept: 12,
+    headline: "今天没有 A 级，但三条 B 级各自回答了一个「怎么做都不对」的老问题。NLOS 那条把力气从算法挪到接收端：多模光纤耦合的分形 SNSPD 把接收孔径与视场一起放大，同一面墙、同样的实验条件下，单模光纤系统直接失败——光子预算不够时，算法再怎么调都是零。散斑那条反过来泼冷水：相干 Rayleigh 散斑照明只能提升对比度，分辨率并没有真正越过 Sparrow 极限；要真超分辨，得换成随机稀疏光斑这种不服 Rayleigh 统计的结构化照明，再用 SOFI 六阶矩，Rayleigh 极限下 2.2 倍、Sparrow 极限下 1.8 倍，实测与 1/√N 理论标度基本对得上。编码孔径那条的观察最巧：环形 PSF 加 Wiener 反卷积时，正则参数对物体像素和背景像素的作用方向恰好相反，于是用一个像素级分化的自引导过程替代调参，纯后处理、不改硬件，实验中 RMSE 低 14%、SSIM 高 30%。其余值得翻的：单曝光全息层析用带物理项的 CNN 修补频谱掩模留下的洞、把 MP2RAGE 重建交给不需要训练集的隐式神经表示还保住了体数据间的相对相位、光谱边缘不变先验压掉快照光谱的彩色镶边、结肠镜把形变约束到肠壁的测地图上、一块双折射玻片的双像同时读出纳米探体的位置/取向/光谱。",
+    note: "本轮以 87 次查询、--days 3 窗口取回 1564 条记录、77 条候选，0 次失败——三信源首次整轮全通（arXiv 十方向、Crossref 19 本期刊、OpenAlex 会议与机构追踪均无 429 或超时），旧数据未触发保留逻辑，也就没有补抓。按 id、DOI（含 id 中 doi: 前缀）与归一化标题三重比对，与既有 249 篇仅重合 1 条，余 76 条逐条读摘要。当日候选结构很典型：arXiv 侧约二十条几乎全是前馈 3DGS 与生成式三维（DMVA-GS 0.76、SparCity、RoadSplat、3D Consistency Tokens、GeoFix、PatchLocks、EgoLayout、SplatStamp、Tri-DNO 等），按既有口径整族判弃；OpenAlex 的会议检索仍带大量跨界噪声（ACM MM/SIGGRAPH Asia 的装配规划、切片编译、Talking Head；CLEO 的随机激光与光电探测器；ICCP 词条下混入的联邦学习、UAV 跟踪、土地覆盖制图、SERS 免疫分析），Crossref 的 J. Imaging、CMC、Scientific Reports 条目多为图像取证、医学分割与遥感检测，均非成像逆问题。期刊侧真正有价值的集中在 Optica 与 OSA 的成像刊：oe.613926（多模光纤分形 SNSPD 做 NLOS）、boe.614216（视网膜散斑的生成帧自聚焦）、ao.619015（光谱边缘不变先验）、oe.609703（单曝光全息层析去伪影）、ao.613115（环形 PSF 自引导 Wiener）、oe.619989（双折射双焦多维显微）、ao.601903（白光干涉连续坐标回归）、ao.601903 同批的 oe.619578（内镜 OCT 镀膜微透镜）三路皆无摘要、落地页明写 accepted for publication，按占位弃用。oe.619989 的 Crossref 记录同样无摘要、OpenAlex 亦未收录，但按标题命中 arXiv 预印本 2609.01703，摘要据预印本撰写并在卡片内注明；oe.613398（时分复用簇态光源）、oe.612839（Φ-OTDR 衰落抑制，属光纤传感）、oe.619863（手性多层膜极化建模）虽带成像关键词但不做图像重建，一并弃用。最终收录 12 篇、覆盖 9 个方向：T01×1 / T02×3 / T04×2 / T05×1 / T06×1 / T07×1 / T08×1 / T09×1 / T10×1，T03 空缺（当日无 SPAD/瞬态成像的合格候选，NLOS 那条仅以 T03 交叉标签出现）。A 级 0 篇（当日最高 0.72）、B 级 11 篇（0.72×8 / 0.68×1 / 0.64×2）、C 级 1 篇（0.52）；跨方向 6 篇（MMF-SNSPD 计入 T01+T03、RIM 综述计入 T02+T09+T10、INR-MP2RAGE 计入 T04+T10、SSHT 计入 T06+T04+T09、编码孔径计入 T07+T04+T06+T09、MTF-SCI 计入 T05+T10）。版本号 v28→v29。",
+    dailyIds: ["doi:10.1364/oe.613926", "doi:10.1364/boe.614216", "2612.11380", "doi:10.1038/s41377-026-02496-y", "2612.10696", "2612.11546", "doi:10.1364/ao.619015", "doi:10.1364/oe.609703", "doi:10.1364/ao.613115", "2612.10375", "doi:10.1364/oe.619989", "doi:10.1364/ao.601903"],
+    headlineIds: ["doi:10.1364/oe.613926", "2612.11380", "doi:10.1364/ao.613115"],
+    crossIds: ["doi:10.1364/oe.613926", "doi:10.1038/s41377-026-02496-y", "2612.10696", "doi:10.1364/ao.619015", "doi:10.1364/oe.609703", "doi:10.1364/ao.613115"]
   },
   features: { dynamicTopics: true, shadowClassify: true, coldStart: true },
   topics: [
@@ -2524,10 +2524,132 @@ window.NLOS_DATA = {
       tags: ["超声仿真", "数据集", "探头引导"], primaryClass: "physics.med-ph",
       summary: "经胸超声心动图需要在肋骨与肺之间找到声窗，这项技能很难练。作者提出 ARUS：从患者 CT 出发、对任意探头位姿以交互帧率渲染跳动心脏的 B 模式图像。薄壁心壁从 CT 重建，瓣叶以几何模型补入，心脏运动从统计心脏模型迁移。数百万个运动点散射体在 GPU 上相干叠加，使用随深度变化的宽带点扩散函数；沿每条声学路径计算肋骨与肺的衰减，于是散斑与声影随探头位置改变。与均匀介质中逐阵元 SIMUS 仿真相比，心肌深度剖面的均方根差为 0.68 dB，无回声囊肿的对比度一致到 2.4 dB 以内。完整仿真在 NVIDIA RTX 5090 上约 46 帧/秒。由 CT 研究构建的 64 个动态模型库中，自动计算的标准切面在 86–100% 的病例通过解剖检查。ARUS 提供带已知探头位姿与解剖标签的图像，可用于操作者训练与探头引导算法开发。",
       why: "这是逆问题之前的工具问题：没有带位姿与解剖标签的真实超声数据，探头引导算法根本无从训练，而真实扫描的位姿只能靠外部跟踪、标签只能靠专家逐帧勾。用 CT 合成 B 模式，一次把位姿、标签、散斑、声影全带上，还能 46 帧/秒交互，这是训练模拟器该有的样子；64 个动态模型里标准切面 86–100% 通过解剖检查，也说明不是拿几个漂亮例子充数。要打问号：0.68 dB 是「均匀介质中与 SIMUS 比」，只验证了与另一个仿真器一致，不是与真实组织一致；CT 重建 1–2 mm 心壁的分辨率与部分容积效应是根本限制；统计心脏模型迁移的运动是否保留患者特异的瓣膜与壁运动异常未验证；肋骨与肺的衰减用了简化模型，肥胖与肺气患者的声窗差异能否体现存疑；只做 B 模式，彩色多普勒与弹性成像不在内。"
+    },
+    {
+      id: "doi:10.1364/oe.613926", no: 250, tier: "B", section: "system", primaryTopic: "T01", topicTags: ["T01", "T03"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "Non-line-of-sight imaging using a multimode-fiber-coupled fractal superconducting nanowire single-photon detector",
+      titleZh: "把接收端换成多模光纤加的分形 SNSPD：同一面墙，单模系统直接失败",
+      authors: ["Song Li", "Zuzeng Lin", "Xiaolong Hu"],
+      venue: "Optics Express（2026-12-07 在线发表）", published: "2026-12-07", url: "https://doi.org/10.1364/oe.613926", doi: "10.1364/oe.613926",
+      tags: ["非视域成像", "SNSPD", "多模光纤"], primaryClass: "physics.optics",
+      summary: "非视域成像要从经历多次漫反射的光子里恢复隐藏目标的形状，严重的光学衰减使弱回波的高效收集成为重建成败的关键。作者把多模光纤（MMF）耦合到分形结构的超导纳米线单光子探测器（SNSPD），与单模光纤（SMF）耦合系统相比，接收孔径与视场同时扩大，回波光子的收集效率随之提高。以真实墙壁作为中继面，MMF 耦合系统成功恢复了隐藏目标的三维结构；相同实验条件下，SMF 耦合系统失败。",
+      why: "这条动的是接收端而不是算法，恰好点在 NLOS 最本质的瓶颈上：算法再花，回波光子不够就是没数据。多模光纤把孔径与视场一起放大，用很便宜的器件换光子预算；而「同条件 SMF 直接失败」的对照，比只报自己的重建误差有说服力得多。要打问号：摘要没给收集效率提升倍数，也没给重建精度指标，只写「恢复了三维结构」；多模光纤会引入模间色散与时域展宽，而 NLOS 靠飞行时间分辨，这个展宽会不会吃掉时间分辨率是第一个要问的；分形 SNSPD 本为大面积高填充因子设计，与 MMF 的耦合效率、对准稳定性未交代；只做了一个目标、一面墙，深凹形与低反射率目标的适用性未知。"
+    },
+    {
+      id: "doi:10.1364/boe.614216", no: 251, tier: "B", section: "core", primaryTopic: "T02", topicTags: ["T02"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "Self-Focusing HessFlow for motion-resilient retinal laser speckle imaging",
+      titleZh: "少帧又要抗眼动：用生成帧补齐散斑序列，再用时间 Hessian 收口",
+      authors: ["Qian Chen", "Qiang Wang", "Lei Zhu", "Yanye Lu", "Wei Chi", "Qiushi Ren"],
+      venue: "Biomedical Optics Express（2026-12-08 在线发表）", published: "2026-12-08", url: "https://doi.org/10.1364/boe.614216", doi: "10.1364/boe.614216",
+      tags: ["激光散斑成像", "眼动鲁棒", "生成先验"], primaryClass: "physics.optics",
+      summary: "视网膜激光散斑成像从图像序列估计血流相关变化，但帧数少、又在眼动中成像，都会拉低重建质量。作者提出 Self-Focusing HessFlow：用一个条件模型从 20 帧实测数据生成四段 20 帧片段，每段只需一次网络前向；再把「用了生成帧」与「没用生成帧」的两份重建融合，并沿时间方向施加 Hessian 正则把结果图平滑；用视网膜血管特征引导全局位移校正，且不依赖参考重建；重叠的重建窗口让输出图更密。作者明确说明生成的片段只是支撑重建，并不代表特定中间时刻的真实测量。视网膜记录上的结果与参考重建在血管结构和时序变化上吻合良好。",
+      why: "眼科散斑的痛点很具体：临床上要快要少帧，但少帧就噪声大，眼动一来整段作废。这条难得的地方是分寸——它没有假装生成帧是测量，而是写明生成片段只支撑重建、并把它与实测重建融合、再用时间 Hessian 兜底，这种自我限制在生成模型泛滥的当下值得学。要打问号：与参考重建的吻合只有定性描述，没有误差指标；生成帧由 20 帧实测条件生成，眼动剧烈时这 20 帧本身已失配，生成只会把错误放大；时间方向的 Hessian 平滑会抹掉真实的血流瞬变（例如心跳相位），过度平滑的代价没有评估；单中心单设备数据，跨相机与跨人群的泛化未验证。"
+    },
+    {
+      id: "2612.11380", no: 252, tier: "B", section: "core", primaryTopic: "T02", topicTags: ["T02"], confidence: 0.68, score: 0.68, evidence: "real",
+      title: "Overcoming Coherent Rayleigh Speckle Limitations for Resolution Beyond the Sparrow Criterion",
+      titleZh: "Rayleigh 统计的散斑只买到对比度：要超分辨得换稀疏光斑加六阶矩",
+      authors: ["Mark Bashkansky", "Hannah Aly", "Andrew C. R. Pipino", "Adam T. Black", "J. Reintjes"],
+      venue: "arXiv preprint (physics.optics)", published: "2026-12-07", url: "https://arxiv.org/abs/2612.11380",
+      tags: ["散斑照明", "超分辨", "SOFI"], primaryClass: "physics.optics",
+      summary: "作者用解析、数值与实验三路结果界定散斑照明超分辨的边界：对服从 Rayleigh 统计的相干散斑（δ 相关、小尺度），只能提升对比度——即使特征间距大于 Sparrow 极限，重建图像的空间分辨率也没有真正提高。换用不服从 Rayleigh 统计的结构化相干照明（随机稀疏光斑阵列），并以超分辨光涨落成像（SOFI）的六阶矩做分析，则可在 Rayleigh 极限下把分辨率提升约 2.2 倍、Sparrow 极限下约 1.8 倍；实测提升与理论给出的 1/√N 标度（六阶矩对应 2.4 倍）基本一致。",
+      why: "这是一条先泼冷水再给路的论文：它把「散斑照明 = 超分辨」这个流行直觉拆开——Rayleigh 统计的散斑只买来对比度；要多阶统计（六阶矩）加稀疏光斑的结构，才真正抬高截止频率。对做散斑超分辨的人，这等于给了判据：先看自己的照明统计是不是 Rayleigh 的，再谈分辨率。要打问号：2.2 倍与理论 2.4 倍之间仍有缺口，说明模型与实验没有完全对齐；六阶矩需要大量帧与高光子预算，累积时间与光漂白代价未讨论；稀疏光斑阵列的「结构化」程度如何量化、在散射样品内能否维持，是实用化的关键但摘要很轻；只做了非发光物体，荧光这类非相干情形不能直接照搬。"
+    },
+    {
+      id: "doi:10.1038/s41377-026-02496-y", no: 253, tier: "B", section: "core", primaryTopic: "T02", topicTags: ["T02", "T09", "T10"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "Advances and challenges in super-resolution random illumination microscopy",
+      titleZh: "随机照明显微的透视：优势是单边的，探测侧仍是硬墙",
+      authors: ["Jing Yao", "Sheng Lin", "Zhipeng Yu", "Jiajia Zhou", "Puxiang Lai", "Dayong Jin"],
+      venue: "Light: Science & Applications（2026-12-05 在线发表）", published: "2026-12-05", url: "https://doi.org/10.1038/s41377-026-02496-y", doi: "10.1038/s41377-026-02496-y",
+      tags: ["随机照明显微", "超分辨综述", "散斑照明"], primaryClass: "physics.optics",
+      summary: "这篇 Perspective 系统梳理随机照明显微（RIM）：用不可控、伪随机或工程化的散斑场取代确定性正弦照明，把高空间频率信息统计编码进衍射受限的图像栈，因而放宽了对图样精确标定的要求，并对激发侧像差、散射与照明不稳定有内在容忍度。作者把重建算法分成两大流派——联合重建（同时估计样品与未知照明，配物理或学习先验）与方差类方法（从散斑照明图像栈的统计矩恢复超分辨信息）；并梳理 RIM 从荧光显微扩展到无标记、点扫描、体成像与芯片集成实现，以及从被动随机照明走向工程化与片上照明。最后按深度、光子预算、速度、视场、光毒性与重建保真度评估生物应用，认为未来不仅取决于分辨率，还取决于数据高效采集、不确定度感知重建、与 SIM 及纳米显微的严格基准对比、以及在真实生物样品上的验证。",
+      why: "散斑照明的文献散落在光学、显微与算法三个圈子，这篇把「联合重建 vs 统计矩」两条路线摆在一张桌子上，并指出一个很少被明说的不对称：激发侧的宽容是真的，但探测侧像差、发射散射、信噪比与模型失配仍是硬墙。做实验前先把这句话想清楚，能省掉很多「照明越随机越好」的盲目。它还点名了三个常被回避的问题：数据效率、不确定度、与 SIM 的公平比较。要打问号：这是 Perspective，不是新方法也不是新数据，判断以综述者观点为主；对「工程化/片上照明」的乐观预期缺成本与工艺良率的支撑；RIM 与 SIM 的分辨率、光子预算对比停留在定性，没有统一基准下的数字；厚组织深处（强散射叠加像差）的可达深度没有量化边界。"
+    },
+    {
+      id: "2612.10696", no: 254, tier: "B", section: "core", primaryTopic: "T04", topicTags: ["T04", "T10"], confidence: 0.64, score: 0.64, evidence: "real",
+      title: "From Scratch: Implicit Neural Representations vs State-of-the-art Methods for MP2RAGE Reconstruction",
+      titleZh: "MP2RAGE 重建：不用训练集的隐式神经表示，打平展开网络还保住相对相位",
+      authors: ["Natascha Niessen", "Brian Burns", "Ana Beatriz Solana", "Carolin M. Pirkl", "Jeffrey McGovern", "Marion I. Menzel", "Julia A. Schnabel"],
+      venue: "arXiv preprint (eess.IV)", published: "2026-12-07", url: "https://arxiv.org/abs/2612.10696",
+      tags: ["隐式神经表示", "MP2RAGE", "MRI 重建"], primaryClass: "eess.IV",
+      summary: "MP2RAGE 用两段不同翻转角的采集合成 T1 加权图，常规做法把每个体数据单独重建，而监督式展开网络需要大量训练数据。隐式神经表示（INR）不需要训练数据，对采样模式与轨迹不敏感，并允许沿对比度维度联合重建以利用空间冗余。作者在均匀采样数据（1.5T 与 3T）上与并行成像比较、在变密度采样数据（3T 与 7T）上与展开网络比较：不用训练数据也不调超参的复数 INR 达到与当前最优方法相近的图像质量，同时保留了各 MP2RAGE 体数据之间的相对相位——这对对比度保真是关键。",
+      why: "「不用训练集也能打平监督网络」在 MRI 里不只是省事：序列一改，监督方法就得重训重采数据，而 INR 对采样轨迹不敏感，正好贴住序列开发的节奏。更关键的是它保住了体数据之间的相对相位——多数重建只报幅度图指标，相位一错，合成的 T1 对比就整体歪掉，这个细节说明作者真懂 MP2RAGE。要打问号：只说「相近」，没给 PSNR/SSIM 或读片评分的具体差距，也没给重建时间，而 INR 的推理成本通常是这类方法落地的主要障碍；并行成像与展开网络两类基线是否各自调到位未交代；三档场强的样本量未给；只做 MP2RAGE 一个序列，UNI 图与其他定量序列能否沿用不明。"
+    },
+    {
+      id: "2612.11546", no: 255, tier: "C", section: "core", primaryTopic: "T04", topicTags: ["T04"], confidence: 0.52, score: 0.52, evidence: "real",
+      title: "Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy",
+      titleZh: "结肠镜动态重建：把形变约束在肠壁曲面上，而不是三维邻域里",
+      authors: ["Van Bang Nguyen", "Duc Manh Do", "Xiem HoangVan", "Thanh Nguyen Canh"],
+      venue: "arXiv preprint (cs.CV)", published: "2026-12-07", url: "https://arxiv.org/abs/2612.11546",
+      tags: ["动态高斯泼溅", "内镜三维重建", "测地形变图"], primaryClass: "cs.CV",
+      summary: "从结肠镜视频做动态三维重建可用于黏膜覆盖评估、回看与导航，难在肠壁在狭窄肠腔内变形折叠。现有动态高斯泼溅逐高斯预测形变、并在欧氏邻域上正则，代价高且会把相对的两侧肠壁耦合在一起。作者提出 ColonGraph：用稀疏形变图沿结肠表面共享组织运动——按表面朝向与共享节点支撑把高斯连起来，并提升为测地控制节点图；共享网络在节点上预测运动，消息传递负责协调，学习的混合把运动传给高斯；自适应局部节点与有界残差恢复细节形变，时间条件的表观分支吸收移动光源带来的色变。在 DynamicColon、C3VDv2 与 EndoMapper 上 PSNR 与 SSIM 最高，相对最强基线 ColonSplat 把 DynamicColon 的 Chamfer 距离降低 76%，训练时间不到其一半，平均 72 帧/秒渲染，峰值训练显存 1.76 GiB。",
+      why: "结肠镜重建的物理约束其实很清楚：肠壁是一张曲面，运动沿曲面传播，不该在三维欧氏空间里做邻域正则——把「对面那堵墙」当邻居是几何上的错误。用测地控制节点图把运动约束在表面上，这个归纳偏置是对的；76% 的 Chamfer 降幅与一半的训练时间也算硬指标。要打问号：76% 是相对 ColonSplat，而该基线是否被公平调参未交代；指标集中在 PSNR/SSIM/Chamfer，临床真正关心的黏膜覆盖率与息肉尺寸测量误差没有评估；只在三个公开数据集上验证，真实肠镜的镜面高光、血污、器械遮挡远比数据集脏；测地图依赖表面朝向估计，褶皱深处朝向本身不可靠时会不会连带传错运动；72 帧/秒是渲染速度，不是重建速度。"
+    },
+    {
+      id: "doi:10.1364/ao.619015", no: 256, tier: "B", section: "core", primaryTopic: "T05", topicTags: ["T05", "T10"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "Spectral edge-invariant prior for MTF-based spectral snapshot compressive imaging",
+      titleZh: "光谱边缘不变：用「各波段边缘位置一致」压掉快照光谱的彩色镶边",
+      authors: ["Gaofeng Yong", "Zhengyang Shi", "Lina Yi", "Min Huang", "Shuai Yuan", "Xiaozhu Wang", "Fengkun Luo", "Guifeng Zhang"],
+      venue: "Applied Optics（2026-12-07 在线发表）", published: "2026-12-07", url: "https://doi.org/10.1364/ao.619015", doi: "10.1364/ao.619015",
+      tags: ["快照光谱成像", "组梯度正则", "ADMM"], primaryClass: "physics.optics",
+      summary: "多层薄膜（MTF）滤光片阵列的快照光谱压缩成像要从高度欠采样的测量里恢复光谱数据立方，重建强烈依赖图像先验。作者抓住一个物理约束：材质边界处虽然各波段强度不同，但边缘的空间支撑在各波段应当一致。于是把这一光谱边缘不变先验写成一阶组梯度正则，跨波段联合建模空间梯度，得到 ADMM-GSTV 算法——用向量软阈值把跨波段梯度向量的收缩耦合在一起。在 CAVE 与 KAIST 数据集上，重建的边缘一致性更好、彩色伪影减少，光谱重建精度与现有方法有竞争力。",
+      why: "快照光谱重建最脏的伪影就是彩色镶边：各波段独立重建，边缘一错位就变成彩虹边。这条把「边缘位置跨波段一致」当先验，是从物理出发而不是从网络出发的正则，ADMM 实现也便宜，适合塞进已有管线而不必重训模型。要打问号：组梯度/TV 类正则并不新，创新点主要是把它挪到光谱维这一步，而增益幅度只说「有竞争力」，没给具体 dB 或光谱角误差数值；MTF 滤光片阵列与 CASSI、DOE 的传感矩阵差别很大，结论能否迁移未验证；CAVE/KAIST 都是室内受控的高质量数据，真实传感器噪声与波段配准误差下的鲁棒性未涉及；边缘先验在渐变与细纹理场景（天空、皮肤）会失效，失效边界没有讨论。"
+    },
+    {
+      id: "doi:10.1364/oe.609703", no: 257, tier: "B", section: "core", primaryTopic: "T06", topicTags: ["T06", "T04", "T09"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "CNN-based algorithm for improving the quality of single-shot holographic tomography",
+      titleZh: "单曝光全息层析：频谱掩模留下的伪影，用带物理项的 CNN 补",
+      authors: ["Michał Gontarz", "Arkadiusz Kuś", "Małgorzata Kujawińska"],
+      venue: "Optics Express（2026-12-07 在线发表）", published: "2026-12-07", url: "https://doi.org/10.1364/oe.609703", doi: "10.1364/oe.609703",
+      tags: ["全息层析", "频谱掩模", "CNN 去伪影"], primaryClass: "physics.optics",
+      summary: "单曝光全息层析（SSHT）一次曝光完成多角度扫描，能高速采集微流控中的动态物体，代价是投影在频域复用：一个投影的频谱会污染其他投影，产生严重伪影。频谱掩模可以缓解，但会丢掉相当一部分频率信息。作者提出基于 CNN 与含物理项复合损失的算法，专门消除频谱掩模引入的伪影，并能与 SnSNet 串联，从 SSHT 测量中快速提取精确的物体体数据（三维折射率分布）。",
+      why: "单曝光层析的取舍很典型：速度买来频域串扰，掩模压掉串扰又丢信息。这条不改光路，用网络修补「掩模之后剩下的洞」，并把物理项写进损失，属于务实路线；与 SnSNet 的分工也清楚——前者去伪影，后者出体数据。要打问号：摘要没给任何定量指标（伪影抑制比、折射率重建误差、与迭代法的对比），对方法论文这是硬伤；网络在仿真还是实测上训练、跨样品泛化如何未说明；掩模形状与带宽是超参，CNN 修的是「特定掩模留下的伪影」，换掩模要不要重训未答；微流控高速场景下推理时间是否跟得上采集帧率，摘要没提。"
+    },
+    {
+      id: "doi:10.1364/ao.613115", no: 258, tier: "B", section: "system", primaryTopic: "T07", topicTags: ["T07", "T04", "T06", "T09"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "Self-guided Wiener deconvolution for annular-PSF coded aperture imaging",
+      titleZh: "环形 PSF 编码孔径：正则参数对物体像素与背景像素作用相反，正好拿来自引导",
+      authors: ["Vijayakumar Anand", "Amine Günes", "Rafał Kotyński"],
+      venue: "Applied Optics（2026-12-07 在线发表）", published: "2026-12-07", url: "https://doi.org/10.1364/ao.613115", doi: "10.1364/ao.613115",
+      tags: ["编码孔径", "无透镜成像", "Wiener 反卷积"], primaryClass: "physics.optics",
+      summary: "编码孔径成像（CAI）是无透镜间接成像的常用手段，分光学记录与计算重建两段：掩模编码物体信息，重建用系统点扩散函数与重建算法解码，成像性能同时取决于掩模、算法与成像条件。作者研究「环形聚焦衍射透镜当掩模 + Wiener 反卷积当重建」在空间非相干照明下的组合，观察到一个此前未报道的现象：随着 Wiener 正则参数变化，物体像素与背景像素的行为呈现依赖像素的分化。据此提出自引导 Wiener 反卷积（SG-WD），从记录图中提取物体信号并压制背景噪声。仿真与光学实验中，SG-WD 相对常规 WD 在实验里 RMSE 低约 14%、SSIM 高约 30%，并在 RMSE 上优于若干常用重建方法。由于它是纯后处理、不改硬件、不需额外采集，可直接接入已有的编码孔径、全息与计算光学显微系统。",
+      why: "环形 PSF 的旁瓣与背景噪声是 CAI 的老问题，这条的办法很轻：不改掩模、不加网络，而是承认「正则参数对物体像素和背景像素的作用方向相反」，用像素级分化做自引导——把调参问题变成结构问题。纯后处理、14% RMSE 与 30% SSIM 的实测增益，对已有装置的迁移成本几乎为零，这类工作往往比再提一个网络更容易被采用。要打问号：像素分化的判据如何自动确定（谁是物体像素、谁是背景像素）没讲清，而这正是方法成立的前提，做不好就退化成手动调参；实验只与常规 WD 比，没有和迭代类（TwIST、ADMM）或深度重建在同等采集下对比；环形掩模的旁瓣结构与物体稀疏度强相关，稠密场景下自引导可能整体失效；只在非相干照明、实验室条件下验证。"
+    },
+    {
+      id: "2612.10375", no: 259, tier: "B", section: "core", primaryTopic: "T08", topicTags: ["T08"], confidence: 0.64, score: 0.64, evidence: "real",
+      title: "EvECam: Joint Frame Synthesis and Exposure Fusion with Events and Video Diffusion",
+      titleZh: "EvECam：稀疏交替曝光关键帧加事件，用视频扩散模型补出 HDR",
+      authors: ["Kevin Tandi", "Chinmay Talegaonkar", "David Hinckley", "Fynn Reinbacher", "Christopher McKenna", "Nicholas Antipa"],
+      venue: "arXiv preprint (eess.IV)", published: "2026-12-07", url: "https://arxiv.org/abs/2612.10375",
+      tags: ["HDR 视频", "事件相机", "视频扩散"], primaryClass: "eess.IV",
+      summary: "作者提出第一个从稀疏、交替曝光的 LDR 关键帧及其间的事件相机测量联合重建 HDR 视频的视频扩散模型。这一采集设置适合帧率或通信带宽受限的 HDR 采集：已有事件插值方法只恢复 LDR 帧，HDR 视频方法要么需要密集帧观测、要么因缺少生成先验而难以用好事件。EvECam 微调预训练视频扩散模型，以稀疏 LDR 关键帧与中间事件作为联合条件；给旋转位置编码加可学习偏移，以编码模态与曝光；用随机化输入配置训练，使插值与外推同时成立；重叠窗口的联合去噪支持生成长视频。在两个公开 HDR 视频数据集上超过基线，并在自制硬件原型实采的数据上不做额外微调即泛化。",
+      why: "这条把两种时间上互补的传感器真正合了起来：关键帧给绝对亮度但稀疏，事件给高频时间变化但只有相对变化。用扩散先验补中间帧、用事件约束运动，分工比早期「事件引导插帧」更清楚；随机化曝光配置训练让它同时覆盖插值与外推，工程上是对的。要打问号：HDR 的绝对亮度锚在关键帧上，关键帧一旦过曝或欠曝，事件只能提供相对变化，极端动态范围处的重建会失去锚点，摘要未讨论；评测是两个公开数据集加自制硬件，硬件细节（分光、同步、标定）与重投影误差未给；扩散模型的采样步数与实时性未提，而 HDR 视频是连续采集场景；「第一个」的说法需要与已有事件驱动 HDR 工作仔细对账。"
+    },
+    {
+      id: "doi:10.1364/oe.619989", no: 260, tier: "B", section: "system", primaryTopic: "T09", topicTags: ["T09"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "Multidimensional Double Refraction Microscopy",
+      titleZh: "双折射显微：一块玻片的双像，同时读出纳米探体的三维位置、取向与光谱",
+      authors: ["Jörg König", "Christian Cierpka"],
+      venue: "Optics Express（2026-12-07 在线发表）", published: "2026-12-07", url: "https://doi.org/10.1364/oe.619989", doi: "10.1364/oe.619989",
+      tags: ["多维显微", "双折射双焦", "超分辨定位"], primaryClass: "physics.optics",
+      summary: "多维光学显微要同时拿到纳米发光体的三维位置、取向与光谱信息，通常需要复杂的仪器装置、极高的稳定性与专门的光学技能。作者提出双折射显微（DRM）：借助一块双折射载玻片做双焦成像，把纳米探针的光分裂成特征性双像，双像同时编码三维位置、取向与光谱特征，而标准宽场显微镜无需任何硬件改动。作者在三种不同材料与厚度的载玻片上实现 DRM，用 450 nm 纳米颗粒标定三维定位、用偏振控制的发光体演示高取向灵敏度；用针孔阵列作为点光源栅格、多波长背光照明确认光谱读出；最后在标准落射荧光显微镜的单条光路上，完成 10 μm 间隙内的双色三维定位。",
+      why: "把「多维」从多相机多通道的复杂装置压缩到一块双折射玻片，是这条最漂亮的地方：零硬件改动、单一光路，意味着任何有宽场显微镜的实验室第二天就能试。位置、取向、光谱三种信息被同一组双像编码、一次读出，思路比逐个加模态经济得多。要打问号：双像重叠时如何解耦三维位置与取向（两者都改变双像的间距与形状）是核心算法问题，摘要只给标定与演示，没给解耦误差与串扰；光谱读出用的是针孔阵列背光，属于标定实验，真实探针的宽谱发射能否同样反演未验证；10 μm 间隙只是演示场景，稠密样品里双像互相重叠会迅速毁掉可分辨性；三种玻片的结果一致性没有量化；该文在 Optics Express 仍为已录用待排版占位、Crossref 无摘要，本条摘要依据同一工作的 arXiv 预印本 2609.01703。"
+    },
+    {
+      id: "doi:10.1364/ao.601903", no: 261, tier: "B", section: "tools", primaryTopic: "T10", topicTags: ["T10"], confidence: 0.72, score: 0.72, evidence: "real",
+      title: "Position-guided non-uniform deep residual shrinkage network for sub-Nyquist white light interferometry surface reconstruction",
+      titleZh: "白光干涉不再先重采样：把非均匀轴向采样当成坐标直接回归",
+      authors: ["Yidong Xue", "Yiyong Liang", "Jian Bai"],
+      venue: "Applied Optics（2026-12-07 在线发表）", published: "2026-12-07", url: "https://doi.org/10.1364/ao.601903", doi: "10.1364/ao.601903",
+      tags: ["白光干涉", "表面形貌", "连续坐标回归"], primaryClass: "physics.optics",
+      summary: "微纳制造的表面形貌测量依赖扫描白光干涉（SWLI）的高精度非接触能力，但连续飞行扫描会因机械振动与运动抖动产生非均匀轴向采样，严重劣化包络解调精度。作者提出位置引导的非均匀深度残差收缩网络（PG-NU-DRSN），把解调重构成端到端的连续坐标回归任务：用光栅测得的轴向位置先验做傅里叶位置编码，配合自适应收缩，抑制运动引起的相位扰动并准确定位零光程差坐标。数值仿真在台阶与球面形貌上验证连续回归，RMSE 低于 15 nm；54 μm/s 的实际飞行扫描实验中，台阶标准件高度偏差低于 10 nm，复杂粗糙微结构也能可靠重建，并与校准过的商用轮廓仪对比；GPU 上完成全视场 130 万像素三维重建耗时 2.43 s。",
+      why: "把「解调」重述为「连续坐标回归」是这条的方法论亮点：非均匀采样本来是缺陷，作者把它当成坐标变量直接回归，省掉「先重采样再解调」这一步，误差不会二次放大。亚 10 nm 实测偏差、商用轮廓仪对标、2.43 s 全视场三维重建，三个数字都指向在线计量而不只是实验室演示。要打问号：网络依赖光栅提供的轴向位置先验，等于给系统额外加了一套位置计量，成本与装调复杂度摘要没算；<15 nm 仿真与 <10 nm 实测都是台阶/球面这类理想形貌，粗糙表面的「可靠重建」缺定量指标；54 μm/s 是单一扫描速度，提速后振动谱改变，网络能否泛化未验证；训练数据来自仿真还是实测、换一台干涉仪要不要重训，均未交代。"
     }
   ],
   archive: [
-    { date: "2026-12-07", number: 30, count: 16, highlights: "9 个方向 · 跨方向 6 篇 · NLOS 把反射率纳入未知量 / 等离激元宽带滤光片让单帧高光谱光子效率涨 13 倍 / HOD 首次给出多视图高光谱-33MP RGB 配对数据集", current: true,
+    { date: "2026-12-08", number: 31, count: 12, highlights: "9 个方向 · 跨方向 6 篇 · 多模光纤耦合 SNSPD 让 NLOS 在单模系统失败的同一面墙上重建成功 / Rayleigh 散斑只买对比度，稀疏光斑加六阶矩才有 2.2 倍 / 环形 PSF 自引导 Wiener 纯后处理 RMSE 降 14%", current: true,
+      dailyIds: ["doi:10.1364/oe.613926", "doi:10.1364/boe.614216", "2612.11380", "doi:10.1038/s41377-026-02496-y", "2612.10696", "2612.11546", "doi:10.1364/ao.619015", "doi:10.1364/oe.609703", "doi:10.1364/ao.613115", "2612.10375", "doi:10.1364/oe.619989", "doi:10.1364/ao.601903"], headlineIds: ["doi:10.1364/oe.613926", "2612.11380", "doi:10.1364/ao.613115"] },
+    { date: "2026-12-07", number: 30, count: 16, highlights: "9 个方向 · 跨方向 6 篇 · NLOS 把反射率纳入未知量 / 等离激元宽带滤光片让单帧高光谱光子效率涨 13 倍 / HOD 首次给出多视图高光谱-33MP RGB 配对数据集", current: false,
       dailyIds: ["2612.03146", "doi:10.1364/oe.603943", "2612.06020", "2611.39939", "2612.04983", "doi:10.1364/boe.610921", "doi:10.1137/25m1821120", "2612.03072", "doi:10.1002/lpor.72263", "doi:10.1364/oe.612255", "doi:10.1364/boe.621049", "doi:10.1364/oe.608849", "2612.00826", "2612.00855", "2612.04602", "2612.05790"], headlineIds: ["2612.03146", "2612.03072", "2612.04602"] },
     { date: "2026-12-02", number: 29, count: 8, highlights: "5 个方向 · 跨方向 4 篇 · CASSI 用高斯基元做显式先验 / SAR 场景级物理仿真器 / 全息全偏振显微把基线噪声压 360 倍", current: false,
       dailyIds: ["2611.40615", "2611.40899", "doi:10.1364/oe.617935", "2611.40713", "2611.39181", "2611.41488", "2611.39080", "2611.41664"], headlineIds: ["2611.40615", "2611.40899", "doi:10.1364/oe.617935"] },
